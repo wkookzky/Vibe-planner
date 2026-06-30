@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Summer Study Planner</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="beach-bg" aria-hidden="true">
+    <span class="float-item palm">🌴</span>
+    <span class="float-item watermelon">🍉</span>
+    <span class="float-item shell">🐚</span>
+    <span class="float-item sun">☀️</span>
+  </div>
+
+  <header class="hero">
+    <nav class="topbar" aria-label="주요 메뉴">
+      <a href="#dashboard">대시보드</a>
+      <a href="#timer">포모도로</a>
+      <a href="#notes">마크다운 노트</a>
+      <a href="#code">코드 노트</a>
+      <a href="#gallery">이미지 갤러리</a>
+    </nav>
+
+    <div class="hero-content">
+      <p class="eyebrow">Pastel Summer Study Planner</p>
+      <h1>여름 감성 학습 플래너</h1>
+      <p>오늘의 목표, 포모도로 집중 시간, 마크다운 노트, 코드 기록, 이미지 자료를 한 곳에서 관리하세요.</p>
+      <div class="hero-actions">
+        <a class="button primary" href="#timer">집중 시작</a>
+        <a class="button ghost" href="#notes">노트 작성</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-layout">
+    <section id="dashboard" class="card dashboard-card">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">Today</p>
+          <h2>오늘의 학습 현황</h2>
+        </div>
+        <button id="resetAllButton" class="danger-button" type="button">전체 데이터 초기화</button>
+      </div>
+
+      <div class="stats-grid" aria-label="학습 통계">
+        <article class="stat-card">
+          <span>오늘 집중</span>
+          <strong id="todayFocusText">0분</strong>
+        </article>
+        <article class="stat-card">
+          <span>누적 집중</span>
+          <strong id="totalFocusText">0분</strong>
+        </article>
+        <article class="stat-card">
+          <span>완료 포모도로</span>
+          <strong id="pomodoroCountText">0회</strong>
+        </article>
+        <article class="stat-card">
+          <span>저장된 자료</span>
+          <strong id="assetCountText">0개</strong>
+        </article>
+      </div>
+
+      <div class="goal-panel">
+        <div class="panel-title-row">
+          <h3>오늘의 학습 목표</h3>
+          <span id="goalSummary">0 / 0 완료</span>
+        </div>
+        <form id="goalForm" class="inline-form">
+          <label class="sr-only" for="goalInput">학습 목표 입력</label>
+          <input id="goalInput" type="text" maxlength="80" placeholder="예: 자바스크립트 비동기 처리 1시간 복습" required />
+          <button type="submit">추가</button>
+        </form>
+        <ul id="goalList" class="goal-list" aria-live="polite"></ul>
+      </div>
+    </section>
+
+    <section id="timer" class="card timer-card">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">Pomodoro</p>
+          <h2>타이머</h2>
+        </div>
+        <span id="timerStatusBadge" class="status-badge">대기 중</span>
+      </div>
+
+      <div class="timer-grid">
+        <div class="timer-display-wrap">
+          <div id="timerRing" class="timer-ring" role="timer" aria-live="polite">
+            <span id="timerModeLabel">집중</span>
+            <strong id="timerDisplay">25:00</strong>
+          </div>
+          <div class="timer-controls">
+            <button id="startPauseButton" class="primary" type="button">시작</button>
+            <button id="resetTimerButton" type="button">초기화</button>
+            <button id="skipTimerButton" type="button">다음 모드</button>
+          </div>
+        </div>
+
+        <div class="timer-settings">
+          <h3>포모도로 설정</h3>
+          <div class="mode-buttons" role="group" aria-label="타이머 모드 선택">
+            <button class="mode-button active" data-mode="focus" type="button">집중</button>
+            <button class="mode-button" data-mode="short" type="button">짧은 휴식</button>
+            <button class="mode-button" data-mode="long" type="button">긴 휴식</button>
+          </div>
+
+          <div class="setting-grid">
+            <label>집중<input id="focusMinutes" type="number" min="1" max="120" value="25" />분</label>
+            <label>짧은 휴식<input id="shortMinutes" type="number" min="1" max="60" value="5" />분</label>
+            <label>긴 휴식<input id="longMinutes" type="number" min="1" max="90" value="15" />분</label>
+            <label>긴 휴식 간격<input id="longBreakInterval" type="number" min="1" max="12" value="4" />회</label>
+          </div>
+
+          <label class="checkbox-row">
+            <input id="autoNextToggle" type="checkbox" checked />
+            모드 완료 후 자동으로 다음 타이머 시작
+          </label>
+          <button id="notifyButton" class="ghost-button" type="button">알림 권한 요청</button>
+          <p class="hint">집중 모드가 끝나면 오늘/누적 집중 시간이 자동으로 기록됩니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="notes" class="card editor-card">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">Markdown</p>
+          <h2>학습 노트 및 메모</h2>
+        </div>
+        <button id="newNoteButton" class="ghost-button" type="button">새 노트</button>
+      </div>
+
+      <div class="editor-layout">
+        <aside class="saved-list-panel">
+          <h3>저장된 노트</h3>
+          <div id="noteList" class="saved-list" aria-live="polite"></div>
+        </aside>
+
+        <div class="workspace two-column">
+          <div class="editor-pane">
+            <label for="noteTitle">노트 제목</label>
+            <input id="noteTitle" type="text" maxlength="80" placeholder="예: 운영체제 메모" />
+            <label for="markdownInput">마크다운 작성</label>
+            <textarea id="markdownInput" spellcheck="false" placeholder="# 오늘 배운 내용&#10;- 핵심 개념&#10;- 질문&#10;&#10;```js&#10;console.log('hello');&#10;```"></textarea>
+            <div class="editor-actions">
+              <button id="saveNoteButton" class="primary" type="button">노트 저장</button>
+              <button id="deleteNoteButton" class="danger-button" type="button">삭제</button>
+            </div>
+          </div>
+          <div class="preview-pane">
+            <div class="panel-title-row">
+              <h3>미리보기</h3>
+              <span>Markdown Preview</span>
+            </div>
+            <article id="markdownPreview" class="markdown-preview"></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="code" class="card editor-card">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">Code</p>
+          <h2>프로그램 코드 노트</h2>
+        </div>
+        <button id="newSnippetButton" class="ghost-button" type="button">새 코드</button>
+      </div>
+
+      <div class="editor-layout">
+        <aside class="saved-list-panel">
+          <h3>저장된 코드</h3>
+          <div id="snippetList" class="saved-list" aria-live="polite"></div>
+        </aside>
+
+        <div class="workspace two-column">
+          <div class="editor-pane">
+            <label for="snippetTitle">코드 제목</label>
+            <input id="snippetTitle" type="text" maxlength="80" placeholder="예: 배열 정렬 예제" />
+            <label for="snippetLanguage">언어</label>
+            <select id="snippetLanguage">
+              <option value="javascript">JavaScript</option>
+              <option value="html">HTML</option>
+              <option value="css">CSS</option>
+              <option value="python">Python</option>
+              <option value="java">Java</option>
+              <option value="c">C</option>
+              <option value="cpp">C++</option>
+              <option value="sql">SQL</option>
+              <option value="text">Text</option>
+            </select>
+            <label for="codeInput">코드 작성</label>
+            <textarea id="codeInput" spellcheck="false" class="code-textarea" placeholder="// 코드를 여기에 작성하세요"></textarea>
+            <div class="editor-actions">
+              <button id="saveSnippetButton" class="primary" type="button">코드 저장</button>
+              <button id="copySnippetButton" type="button">복사</button>
+              <button id="deleteSnippetButton" class="danger-button" type="button">삭제</button>
+            </div>
+          </div>
+          <div class="preview-pane code-preview-pane">
+            <div class="panel-title-row">
+              <h3>코드 미리보기</h3>
+              <span id="codeLanguageBadge">javascript</span>
+            </div>
+            <pre class="code-preview"><code id="codePreview"></code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery" class="card gallery-card">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">Gallery</p>
+          <h2>이미지 첨부 갤러리</h2>
+        </div>
+      </div>
+
+      <div class="upload-box">
+        <label for="imageInput" class="upload-label">
+          <span>🏖️</span>
+          이미지 선택 또는 추가
+        </label>
+        <input id="imageInput" type="file" accept="image/*" multiple />
+        <p>강의 캡처, 필기 사진, 참고 이미지 등을 저장할 수 있습니다. 브라우저 저장공간 보호를 위해 이미지는 자동으로 축소 저장됩니다.</p>
+      </div>
+
+      <div id="galleryGrid" class="gallery-grid" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <footer class="footer">
+    <p>🌊 Summer Study Planner · HTML / CSS / JS · LocalStorage 기반</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
